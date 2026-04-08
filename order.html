@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The SME Owners Exit Blueprint — Complete Your Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0a1a2e;--a:#e52020;--n:#c8dce8;--cta:#0174C7;--cta2:#015fa8;--green:#189850;--green2:#127a3e;--red:#D0021B;--white:#fff;--gray:#F6F6F6;--border:#ddd;--txt:#333;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Raleway',sans-serif;font-weight:400;color:var(--txt);background:#fff}img{max-width:100%;height:auto;display:block}a{text-decoration:none;color:inherit}
+body{background:#f0f0f0}
+
+/* ── HEADER ── dark primary bg, title + subtitle centered, then 2-col bottom row */
+.order-header{background:var(--p);padding:24px 24px 20px}
+.oh-inner{max-width:920px;margin:0 auto}
+.oh-top{text-align:center;padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.oh-top h1{font-family:'Oswald',sans-serif;font-size:clamp(16px,3vw,48px);line-height:1.15;font-weight:600;color:var(--a);text-transform:uppercase;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oh-top h2{font-family:'Oswald',sans-serif;font-size:clamp(14px,1.8vw,26px);line-height:1.3;font-weight:400;color:#fff}
+.oh-bottom{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.oh-bottom .complete{font-family:'Raleway',sans-serif;font-size:18px;font-weight:700;color:var(--a)}
+.oh-bottom .help{font-family:'Raleway',sans-serif;font-size:13px;color:rgba(255,255,255,.75);text-align:right;line-height:1.6}
+.oh-bottom .help a{color:var(--a)}
+
+/* ── BODY GRID: form LEFT, promo RIGHT ── */
+.order-wrap{max-width:920px;margin:28px auto;padding:0 20px 48px;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+
+/* ── FORM CARD ── */
+.form-card{flex:1;min-width:300px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.10)}
+.step-header{background:var(--a);color:#fff;font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;padding:14px 20px;text-align:center;letter-spacing:.3px}
+.form-section{padding:20px 20px 8px}
+.field{margin-bottom:14px}
+.field input,.field select{width:100%;padding:13px 15px;font-family:'Raleway',sans-serif;font-size:14px;color:#333;border:1px solid #ccc;border-radius:4px;background:#fff;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus{border-color:var(--a)}
+.field input::placeholder{color:#aaa}
+
+/* Payment */
+.payment-section{padding:0 20px 20px}
+.payment-option{border:1px solid #ddd;border-radius:4px;padding:14px 16px;margin-bottom:10px}
+.radio-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-family:'Raleway',sans-serif;font-size:14px;color:#333;font-weight:600}
+.radio-row input[type=radio]{accent-color:var(--a);width:16px;height:16px;flex-shrink:0}
+.card-logos{display:flex;gap:5px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.card-logo{height:24px;padding:2px 6px;border:1px solid #ddd;border-radius:3px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;min-width:32px}
+.card-fields{margin-top:8px}
+.card-fields input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:4px;font-family:'Raleway',sans-serif;font-size:14px;color:#333;margin-bottom:8px;background:#fff}
+.card-fields input::placeholder{color:#bbb}
+.card-row{display:flex;gap:10px}
+.card-row input{flex:1}
+.mollie-note{font-family:'Raleway',sans-serif;font-size:11px;color:#aaa;margin-top:4px}
+
+.btn-confirm{display:block;width:100%;background:var(--green);color:#fff;font-family:'Raleway',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:18px;border:none;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s}
+.btn-confirm:hover{background:var(--green2)}
+
+.trust-badges{display:flex;justify-content:center;gap:24px;padding:16px 20px;border-top:1px solid #eee;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:8px;font-family:'Raleway',sans-serif;font-size:12px;color:#888}
+
+/* ── RIGHT PROMO ── */
+.promo-col{flex:0 0 280px;padding-top:8px}
+.promo-countdown{text-align:center;margin-bottom:18px}
+.promo-cd-row{display:flex;justify-content:center;gap:4px;align-items:flex-start}
+.cd-block{text-align:center}
+.cd-block .num{font-family:'Oswald',sans-serif;font-size:42px;font-weight:700;color:var(--red);line-height:1}
+.cd-block .lbl{font-family:'Raleway',sans-serif;font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.8px}
+.cd-colon{font-family:'Oswald',sans-serif;font-size:34px;color:var(--red);line-height:1.1;padding-top:3px}
+.promo-col img{width:100%;max-width:260px;display:block;margin:0 auto 12px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.2))}
+.signed{font-family:'Raleway',sans-serif;font-size:15px;color:var(--a);text-align:center;font-weight:700}
+
+@media(max-width:700px){
+  .order-wrap{flex-direction:column}
+  .promo-col{flex:unset;width:100%;order:-1}
+  .oh-bottom{flex-direction:column;text-align:center}
+  .oh-bottom .help{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="order-header">
+  <div class="oh-inner">
+    <div class="oh-top">
+      <h1>The SME Owners Exit Blueprint</h1>
+      <h2>How to Complete Due Diligence Faster, Build Buyer Confidence, and Maximise Value?</h2>
+    </div>
+    <div class="oh-bottom">
+      <span class="complete">Complete your order</span>
+      <span class="help">Do you need some help? Send me an email<br>to <a href="mailto:support@example.com">exemple@gmail.com</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="order-wrap">
+
+  <!-- LEFT: FORM -->
+  <div class="form-card">
+
+    <div class="step-header">---- Step #1: Contact information ----</div>
+    <div class="form-section">
+      <div class="field"><input type="text" placeholder="Enter Your First name"></div>
+      <div class="field"><input type="text" placeholder="Enter Your Last name"></div>
+      <div class="field"><input type="email" placeholder="Enter Your Email Address"></div>
+      <div class="field"><input type="text" placeholder="Enter Full Shipping Address"></div>
+      <div class="field"><input type="text" placeholder="Enter Your City"></div>
+      <div class="field"><input type="text" placeholder="Enter Your Zip code"></div>
+      <div class="field">
+        <select>
+          <option>Vietnam</option>
+          <option>Canada</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Australia</option>
+          <option>New Zealand</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="step-header">--- Step #2: Payment Information ---</div>
+    <div class="payment-section" style="padding-top:20px;">
+
+      <!-- Credit card -->
+      <div class="payment-option">
+        <div class="radio-row">
+          <input type="radio" name="pay" checked>
+          <span>Credit or debit card</span>
+          <div class="card-logos">
+            <div class="card-logo" style="background:#1A1F71;">VISA</div>
+            <div class="card-logo" style="background:#EB001B;">MC</div>
+            <div class="card-logo" style="background:#2E77BC;">AMEX</div>
+            <div class="card-logo" style="background:#FF6600;">DISC</div>
+          </div>
+        </div>
+        <div class="card-fields">
+          <input type="text" placeholder="1234 1234 1234 1234">
+          <div class="card-row">
+            <input type="text" placeholder="MM / YY">
+            <input type="text" placeholder="CVC">
+          </div>
+        </div>
+      </div>
+
+      <!-- Mollie -->
+      <div class="payment-option">
+        <div class="radio-row">
+          <input type="radio" name="pay">
+          <span>Mollie</span>
+          <div class="card-logos" style="margin-left:auto;">
+            <span style="font-family:'Raleway',sans-serif;font-size:11px;color:#aaa;margin-right:4px;">🔒 Secure payments powered by <strong>mollie</strong></span>
+            <div class="card-logo" style="background:#EB001B;">MC</div>
+            <div class="card-logo" style="background:#1A1F71;">VISA</div>
+            <div class="card-logo" style="background:#2E77BC;">AMEX</div>
+            <div class="card-logo" style="background:#003087;">PP</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="confirmation.html" class="btn-confirm">CONFIRM MY ORDER</a>
+
+      <div class="trust-badges">
+        <div class="badge">🛡 <span>Secure<br>Checkout</span></div>
+        <div class="badge">⭐ <span>Satisfaction<br>Guarantee</span></div>
+        <div class="badge">🔒 <span>Privacy<br>Protected</span></div>
+      </div>
+    </div>
+
+  </div><!-- /form-card -->
+
+  <!-- RIGHT: PROMO -->
+  <div class="promo-col">
+    <div class="promo-countdown">
+      <div class="promo-cd-row">
+        <div class="cd-block"><div class="num cd-days">31</div><div class="lbl">DAYS</div></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block"><div class="num cd-hours">00</div><div class="lbl">HOURS</div></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block"><div class="num cd-mins">15</div><div class="lbl">MINUTES</div></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-block"><div class="num cd-secs">01</div><div class="lbl">SECONDS</div></div>
+      </div>
+    </div>
+    <img src="cover.png" alt="The SME Owners Exit Blueprint">
+    <p class="signed">Get Your Signed Copy Today</p>
+  </div>
+
+</div><!-- /order-wrap -->
+
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;border-top:1px solid #ddd;">
+  <tr><td style="padding:30px 20px;text-align:center;font-family:'Raleway',sans-serif;font-size:12px;color:#888;line-height:1.9;">
+    <p>This is not part of Facebook website or Meta, Inc. This site is not endorsed by Facebook or Meta, Inc in anyway.</p>
+    <p>Results may not be typical or expected for every person. No results are guaranteed with the help of this book and systems described in the book. Individual results will vary according to effort, determination hard work and available budget.</p>
+    <p style="margin-top:6px;">Designed and Developed by <strong style="color:#333;">The Raymond Aaron Group</strong></p>
+    <p style="margin-top:10px;">
+      <a href="privacy.html" style="color:var(--cta);">Privacy Policy</a> |
+      <a href="terms.html" style="color:var(--cta);">Terms &amp; Conditions</a> |
+      <a href="mailto:contact@example.com" style="color:var(--cta);">Contact Author</a>
+    </p>
+  </td></tr>
+</table>
+<script>
+(function(){
+  function pad(n){return n<10?'0'+n:n}
+  var end=new Date();end.setDate(end.getDate()+31);
+  function tick(){
+    var now=new Date(),diff=end-now;
+    if(diff<=0){diff=0}
+    var d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),
+        m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    document.querySelectorAll('.cd-days').forEach(function(el){el.textContent=pad(d)});
+    document.querySelectorAll('.cd-hours').forEach(function(el){el.textContent=pad(h)});
+    document.querySelectorAll('.cd-mins').forEach(function(el){el.textContent=pad(m)});
+    document.querySelectorAll('.cd-secs').forEach(function(el){el.textContent=pad(s)});
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
